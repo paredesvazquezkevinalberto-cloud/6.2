@@ -1,0 +1,35 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Definición de la EDO: dq/dt = (V - q/C)/R
+V, R, C = 10, 1000, 0.001
+def f(t, q):
+    return (V - q/C)/R
+
+def runge_kutta_4(f, t0, q0, t_end, h):
+    t_vals = [t0]
+    q_vals = [q0]
+    t, q = t0, q0
+    while t < t_end:
+        k1 = f(t, q)
+        k2 = f(t + h/2, q + h/2*k1)
+        k3 = f(t + h/2, q + h/2*k2)
+        k4 = f(t + h, q + h*k3)
+        q += h*(k1 + 2*k2 + 2*k3 + k4)/6
+        t += h
+        t_vals.append(t)
+        q_vals.append(q)
+    return t_vals, q_vals
+
+# Parámetros
+t0, q0, t_end, h = 0, 0, 1, 0.05
+t_vals, q_vals = runge_kutta_4(f, t0, q0, t_end, h)
+
+# Gráfica
+plt.plot(t_vals, q_vals, 'bo-', label="RK4")
+plt.xlabel("Tiempo (s)")
+plt.ylabel("Carga q(t) (Coulombs)")
+plt.title("Carga de un capacitor con RK4")
+plt.legend()
+plt.grid(True)
+plt.show()
